@@ -646,7 +646,8 @@ def test_catalog_lists_captions_places_and_albums(db):
 
 def test_hourly_line_for_cron_survives_spaces_in_paths(tmp_path):
     line = schedule.cron_line(tmp_path / "My Photos")
-    assert line.startswith("0 * * * * cd ") and "'" in line and "My Photos/logs/check.log" in line
+    log = str(Path("My Photos") / "logs" / "check.log")  # written with backslashes when the tests run on Windows
+    assert line.startswith("0 * * * * cd ") and "'" in line and log in line
 
 
 def test_login_reads_the_clipboard_and_then_clears_it(tmp_path, mocker):
