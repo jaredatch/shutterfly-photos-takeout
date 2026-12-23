@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shutterfly-photos-takeout"
+description = "Save a whole Shutterfly Photos library to your own disk, originals included."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["requests>=2.31", "pillow>=9.1"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/jaredatch/shutterfly-photos-takeout"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-mock"]
+
+[project.scripts]
+shutterfly-takeout = "shutterfly_takeout.cli:run"
+
+[tool.setuptools]
+packages = ["shutterfly_takeout"]
+
+[tool.setuptools.dynamic]
+version = { attr = "shutterfly_takeout.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

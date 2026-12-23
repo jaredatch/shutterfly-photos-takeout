@@ -1,0 +1,32 @@
+# The maintainer's own notes, research and roadmap. Never published.
+private/
+
+# Sign-ins and network captures. Never commit these.
+.env*
+token.txt
+*.token
+sfly_token*
+*.har
+
+# Libraries, databases and downloads
+*.sqlite
+*.sqlite-*
+*.db
+*.zip
+*.log
+Shutterfly-Takeout/
+catalog.csv
+albums.csv
+session.json
+
+# Python and system clutter
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# Left over from the project this grew out of
+shutterfly_photos/
