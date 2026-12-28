@@ -948,6 +948,19 @@ def test_verify_and_status_refuse_a_folder_that_is_not_a_library(tmp_path, capsy
     assert "no library" in capsys.readouterr().out
 
 
+def test_schedule_refuses_a_folder_that_is_not_a_library(tmp_path, db, capsys, monkeypatch):
+    from shutterfly_takeout import cli
+    installed = []
+    monkeypatch.setattr(schedule, "install", installed.append)
+    assert not cli.main(["schedule", "--to", str(tmp_path / "typo")])
+    assert not (tmp_path / "typo").exists()
+    assert not cli.main(["schedule", "--to", str(db.root)])  # a library with nothing listed yet
+    assert "no library" in capsys.readouterr().out and not installed
+    db.save_moments([moment("1")])
+    cli.main(["schedule", "--to", str(db.root)])
+    assert installed == [db.root.resolve()]
+
+
 def test_weaker_matching_waits_until_every_zip_has_been_read(db):
     # Item 2's file is proven by hash but sits in a second zip that arrived damaged. Item 1's file must not
     # be handed to item 2 in the meantime, however well it fits.

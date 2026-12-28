@@ -234,9 +234,14 @@ def main(argv=None):
     if args.command in ("status", "verify"):
         looking = Database(library, readonly=True)
         return status(looking) if args.command == "status" else verify(looking)
-    db = Database(library)
-    if args.command == "schedule":
+    if args.command == "schedule":  # an hourly check aimed at the wrong folder would let restored videos expire
+        if not (library / "library.sqlite").is_file() or not Database(library, readonly=True).value(
+                "SELECT count(*) FROM moments"):
+            print(f"There is no library at {library} yet, so there is nothing to check. Run `shutterfly-takeout "
+                  "inventory` first, and give `schedule` the same --to as your other commands.")
+            return False
         return schedule.install(library)
+    db = Database(library)
     job = "request" if args.command.startswith("request-") else args.command
     with only_one(db, job) as free:
         if not free:
